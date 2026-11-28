@@ -1,0 +1,219 @@
+@startuml
+title Tetris — class diagram
+top to bottom direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype polyline
+skinparam defaultFontName FiraCode
+
+' Rectangles group responsibilities visually; Java packages are unchanged.
+package "tetris" {
+    rectangle "User interface" {
+        class Main {
+            + main(args : String[]) : void
+            + createWindow() : void
+        }
+
+        class JPanel <<external>>
+
+        class GamePanel {
+            - BLOCK_SIZE : int = 25
+            - board : Board
+            - gameInputMap : InputMap
+            - gameActionMap : ActionMap
+            # paintComponent(g : Graphics) : void
+        }
+
+        class PiecePanel {
+            - piece : Piece
+            - label : JLabel
+            + setLabelColor(color : Color) : void
+            + setPiece(piece : Piece) : void
+            # paintComponent(g : Graphics) : void
+        }
+
+        class JDialog <<external>>
+
+        class LeaderboardDialog
+    }
+
+    rectangle "Gameplay" {
+        class GameManager {
+            - LOCK_DELAY : int = 500
+            - MAX_LOCK_RESETS : int = 15
+            - board : Board
+            - nextPiecePanel : PiecePanel
+            - heldPiecePanel : PiecePanel
+            - gamePanel : GamePanel
+            - scoreLabel : JLabel
+            - highScoreManager : HighScoreManager
+            - timer : Timer
+            - lockTimer : Timer
+            - pieceBag : PieceBag
+            - nextPiece : Piece
+            - holdPiece : Piece
+            - running : boolean
+            - softDropping : boolean
+            - holdAvailable : boolean
+            - resets : int
+            - scoreManager : ScoreManager
+            + start() : void
+            + update() : void
+            + holdPiece() : void
+            + withTimersPaused(action : Runnable) : void
+            + calculateFallTime(level : int) : int
+            + updateTimer() : void
+            + newPiece() : void
+            + gameOver() : void
+            - setTimerDelay(delay : int) : void
+            - setHoldAvailable(available : boolean) : void
+            - updateScoreLabel() : void
+            - resumeFallingIfUnsupported() : void
+            - calculateTimerDelay() : int
+            - keybindsSetup() : void
+        }
+
+        class Board {
+            + WIDTH : int = 10
+            + HEIGHT : int = 20
+            - TRANSPARENCY : double = 0.7
+            - wallkicks : Map<PieceType, Map<RotationChange, Point[]>>
+            - colors : Color[][]
+            - currentPiece : Piece
+            - position : Point
+            + alphaBlend(color : Color, alpha : double) : Color
+            + reset() : void
+            + lock() : void
+            + clearRows() : int
+            + checkAllClear() : boolean
+            + spawnPiece(piece : Piece) : boolean
+            + left() : boolean
+            + right() : boolean
+            + down() : boolean
+            + cw() : boolean
+            + ccw() : boolean
+            + hasCollision(dx : int, dy : int) : boolean
+            + hasCollision(offset : Point) : boolean
+            + hardDrop() : int
+            + renderPiece() : Color[][]
+            - calculateDropDistance() : int
+            - renderGhostPiece(renderedColors : Color[][]) : void
+            - rowClear(index : int) : boolean
+            - rotate(rotated : Piece) : boolean
+            - shift(dx : int, dy : int) : boolean
+            - hasCollision(piece : Piece, offset : Point) : boolean
+            - hasCollision(piece : Piece, dx : int, dy : int) : boolean
+            - setupWallkicks() : void
+        }
+
+        class Piece {
+            - offsets : int[][]
+            - color : Color
+            - type : PieceType
+            - rotationState : RotationState
+            - Piece(offsets : int[][], type : PieceType, rotationState : RotationState)
+            + cw() : Piece
+            + ccw() : Piece
+        }
+
+        enum "Piece.RotationState" as RotationState
+
+        enum PieceType
+
+        class RotationChange <<record>> {
+            before : RotationState
+            after : RotationState
+        }
+
+        class PieceBag {
+            - pieces : List<PieceType>
+            + reset() : void
+            + pop() : PieceType
+            - refill() : void
+        }
+
+        class ScoreManager {
+            - SCORES : int[]
+            - ALL_CLEAR_SCORES : int[]
+            - score : int
+            - rowsCleared : int
+            - lastTetris : boolean
+            - combo : int
+            + reset() : void
+            + addSoftDrop() : void
+            + addHardDrop(distance : int) : void
+            + clearRows(cleared : int) : void
+            + clearRows(cleared : int, allClear : boolean) : void
+        }
+    }
+
+    rectangle "High scores" {
+        class HighScoreManager {
+            - MAX_SCORES : int = 10
+            - fm : FileManager
+            - hst : HighScoreTable
+            + scores : LinkedList<Score>
+            + clear() : void
+            + add(score : Score) : boolean
+        }
+
+        class FileManager {
+            - filename : String = "scores.sav"
+            + save(scores : LinkedList<Score>) : void
+            + load() : LinkedList<Score>
+        }
+
+        abstract class AbstractTableModel <<external>>
+
+        class HighScoreTable {
+            - columns : String[]
+            - hsm : HighScoreManager
+            + getColumnCount() : int
+            + getRowCount() : int
+            + getColumnName(column : int) : String
+            + getValueAt(row : int, column : int) : Object
+            + getColumnClass(column : int) : Class<?>
+        }
+
+        interface "Comparable<Score>" as ComparableScore <<external>>
+
+        interface Serializable <<external>>
+
+        class Score {
+            - name : String
+            - score : int
+            - time : LocalDateTime
+            + compareTo(other : Score) : int
+        }
+    }
+
+}
+
+JPanel <|-left- GamePanel
+JPanel <|-left- PiecePanel
+JDialog <|-left- LeaderboardDialog
+AbstractTableModel <|-left- HighScoreTable
+ComparableScore <|.left. Score
+Serializable <|.left. Score
+
+GameManager --> "1" Board : board
+GameManager --> "1" GamePanel : gamePanel
+GameManager --> "2" PiecePanel : nextPiecePanel / heldPiecePanel
+GameManager --> "1" HighScoreManager : highScoreManager
+GameManager *--> "1" PieceBag : pieceBag
+GameManager *--> "1" ScoreManager : scoreManager
+GameManager --> "0..1" Piece : nextPiece / holdPiece
+
+GamePanel --> "1" Board : board
+PiecePanel --> "0..1" Piece : piece
+Board --> "0..1" Piece : currentPiece
+Piece --> "1" PieceType : type
+Piece +-- "1" RotationState : rotationState / nested type
+RotationChange --> "1" RotationState : before / after
+PieceBag --> "0..7" PieceType : pieces {ordered}
+
+HighScoreManager --> "1" FileManager : fm
+HighScoreManager "1" *-- "1" HighScoreTable : hst / hsm
+HighScoreManager --> "0..*" Score : scores {ordered}
+@enduml
