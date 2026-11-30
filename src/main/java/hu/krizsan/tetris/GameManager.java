@@ -9,6 +9,10 @@ import javax.swing.JOptionPane;
 import javax.swing.KeyStroke;
 import javax.swing.Timer;
 
+/**
+ * Coordinates the game logic, keyboard controls, gravity and piece locking.
+ * Updates the score and piece previews and submits the player's score when the game ends.
+ */
 public class GameManager {
     private final int LOCK_DELAY = 500;
     private final int MAX_LOCK_RESETS = 15;

@@ -12,6 +12,10 @@ import java.util.LinkedList;
 
 import javax.swing.JOptionPane;
 
+/**
+ * Saves high scores to and loads them from {@code scores.sav} using Java serialization.
+ * Displays dialogs when saving fails or a damaged save needs to be replaced.
+ */
 public class FileManager {
     private static final String filename = "scores.sav";
 

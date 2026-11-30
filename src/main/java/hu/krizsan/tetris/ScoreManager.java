@@ -1,5 +1,9 @@
 package hu.krizsan.tetris;
 
+/**
+ * Tracks the current score and level based on cleared rows.
+ * Awards points for drops, row clears, combos, consecutive Tetrises and all clears.
+ */
 public class ScoreManager {
     private static final int[] SCORES = {0, 100, 300, 500, 800};
     private static final int[] ALL_CLEAR_SCORES = {0, 800, 1200, 1800, 2000};

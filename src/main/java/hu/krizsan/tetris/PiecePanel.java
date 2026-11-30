@@ -8,6 +8,10 @@ import java.awt.Graphics;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/**
+ * Displays a labeled preview of the next or held piece.
+ * Allows the label color to indicate whether holding is available.
+ */
 public final class PiecePanel extends JPanel {
     private Piece piece;
     private final JLabel label;

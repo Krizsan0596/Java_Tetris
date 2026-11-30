@@ -8,6 +8,10 @@ import java.util.Map;
 
 import hu.krizsan.tetris.Piece.RotationState;
 
+/**
+ * Stores the settled blocks and active piece, handling movement, rotation, collisions and row clearing.
+ * Provides the board colors for rendering, including the ghost piece preview.
+ */
 public class Board {
     public static final int WIDTH = 10;
     public static final int HEIGHT = 20;

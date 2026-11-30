@@ -2,6 +2,9 @@ package hu.krizsan.tetris;
 
 import java.awt.Color;
 
+/**
+ * Defines the initial block offsets and display color of each of the seven Tetris piece types.
+ */
 public enum PieceType {
     I(new int[][] {
         {-1, 0}, {0, 0}, {1, 0}, {2, 0}

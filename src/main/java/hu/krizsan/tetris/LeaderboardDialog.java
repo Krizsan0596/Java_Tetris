@@ -13,6 +13,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 
+/**
+ * Displays the leaderboard in a modal dialog with formatted timestamps and a Back button.
+ */
 public class LeaderboardDialog extends JDialog {
     public LeaderboardDialog(JFrame owner, HighScoreManager hsm) {
         super(owner, "Leaderboard", true);

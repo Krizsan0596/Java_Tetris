@@ -8,6 +8,10 @@ import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JPanel;
 
+/**
+ * Draws the board, active piece and ghost piece in a Swing panel.
+ * Exposes the input and action maps used for game controls.
+ */
 public final class GamePanel extends JPanel {
     private static final int BLOCK_SIZE = 25;
 

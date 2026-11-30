@@ -3,6 +3,10 @@ package hu.krizsan.tetris;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+/**
+ * Stores a player's name, score and timestamp as a serializable leaderboard entry.
+ * Compares entries by their score.
+ */
 public class Score implements Comparable<Score>, Serializable{
     private final String name;
     private final int score;

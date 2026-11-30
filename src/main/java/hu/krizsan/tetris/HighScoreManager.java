@@ -4,6 +4,10 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+/**
+ * Maintains a leaderboard of up to {@code MAX_SCORES} scores in descending order.
+ * Persists changes and notifies the table model when scores are added or cleared.
+ */
 public final class HighScoreManager {
     private static final int MAX_SCORES = 10;
 

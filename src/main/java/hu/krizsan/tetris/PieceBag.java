@@ -5,6 +5,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Supplies random piece types by shuffling all seven types into a bag.
+ * Refills the bag after every type has been drawn.
+ */
 public class PieceBag {
     private final List<PieceType> pieces = new ArrayList<>(7);
 

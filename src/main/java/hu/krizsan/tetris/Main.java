@@ -15,6 +15,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+/**
+ * Starts the application and assembles the Tetris window, menus and game components.
+ */
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::createWindow);

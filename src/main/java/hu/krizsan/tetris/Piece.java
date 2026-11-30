@@ -2,7 +2,14 @@ package hu.krizsan.tetris;
 
 import java.awt.Color;
 
+/**
+ * Represents a piece's type, color, block offsets and rotation state.
+ * Creates rotated pieces for clockwise and counterclockwise turns.
+ */
 public class Piece {
+    /**
+     * Identifies the four piece orientations used to track rotations and select wall kicks.
+     */
     public enum RotationState {
         UP, DOWN, LEFT, RIGHT
     }

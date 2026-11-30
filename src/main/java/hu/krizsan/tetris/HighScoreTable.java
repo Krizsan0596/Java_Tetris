@@ -4,6 +4,9 @@ import java.time.LocalDateTime;
 
 import javax.swing.table.AbstractTableModel;
 
+/**
+ * Exposes leaderboard entries as a Swing table model with name, score and date columns.
+ */
 public class HighScoreTable extends AbstractTableModel {
     private final String[] columns = { "Name", "Score", "Date" };
 
