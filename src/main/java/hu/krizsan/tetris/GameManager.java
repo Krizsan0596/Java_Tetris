@@ -46,6 +46,15 @@ public class GameManager {
 
     private final ScoreManager scoreManager = new ScoreManager();
 
+    /**
+     * Connects the game components and initializes timers and keyboard controls.
+     * @param nextPiecePanel preview for the next piece
+     * @param heldPiecePanel preview for the held piece
+     * @param gamePanel panel displaying the board and receiving controls
+     * @param board shared game board
+     * @param scoreLabel label displaying the current score
+     * @param highScoreManager leaderboard receiving completed scores
+     */
     public GameManager(PiecePanel nextPiecePanel, PiecePanel heldPiecePanel, GamePanel gamePanel, Board board, JLabel scoreLabel, HighScoreManager highScoreManager) {
         this.gamePanel = gamePanel;
         this.nextPiecePanel = nextPiecePanel;
@@ -61,6 +70,7 @@ public class GameManager {
         keybindsSetup();
     }
 
+    /** Resets the board, score, hold slot and bag, then starts a new game. */
     public void start() {
         timer.stop();
         lockTimer.stop();
@@ -80,6 +90,10 @@ public class GameManager {
         newPiece();
     }
 
+    /**
+     * Processes a gravity tick, awarding soft drop points or starting the lock delay.
+     * Does nothing when the game is stopped.
+     */
     public void update() {
         if (!running) {
             return;
@@ -97,6 +111,10 @@ public class GameManager {
         updateScoreLabel();
     }
 
+    /**
+     * Stores the active piece and spawns the held or next piece when holding is allowed.
+     * Ends the game if the replacement cannot spawn.
+     */
     public void holdPiece() {
         if (!running || !holdAvailable) {
             return;
@@ -129,6 +147,13 @@ public class GameManager {
         return running;
     }
 
+    /**
+     * Runs an action with gravity and locking paused and soft drop disabled.
+     * Restarts previously active timers afterward if the game is still running,
+     * even if the action throws an exception.
+     *
+     * @param action action to run while paused, such as displaying a modal dialog
+     */
     public void withTimersPaused(Runnable action) {
         boolean gravityWasRunning = timer.isRunning();
         boolean lockWasRunning = lockTimer.isRunning();
@@ -150,11 +175,17 @@ public class GameManager {
         }
     }
 
+    /**
+     * Calculates the normal gravity interval for a level.
+     * @param level game level, starting at one
+     * @return rounded interval in milliseconds
+     */
     public int calculateFallTime(int level) {
         double seconds = Math.pow(0.8 - ((level - 1) * 0.007), level - 1);
         return (int) Math.round(seconds * 1000);
     }
 
+    /** Restarts gravity with the current level and soft drop delay if the game is running. */
     public void updateTimer() {
         if (!running) {
             return;
@@ -165,6 +196,10 @@ public class GameManager {
         timer.restart();
     }
 
+    /**
+     * Locks the active piece, scores cleared rows and spawns the next piece.
+     * Restores holding and ends the game if spawning fails; does nothing when stopped.
+     */
     public void newPiece() {
         if (!running) {
             return;
@@ -192,6 +227,7 @@ public class GameManager {
         }
     }
 
+    /** Stops play and asks for a player name to submit the score, does not save if player cancels. */
     public void gameOver() {
         running = false;
         timer.stop();
@@ -215,6 +251,10 @@ public class GameManager {
         highScoreManager.add(highScore);
     }
 
+    /**
+     * Changes gravity's repeat and initial delays, restarting an active timer if changed.
+     * @param delay interval in milliseconds
+     */
     private void setTimerDelay(int delay) {
         if (timer.getDelay() == delay) {
             return;
@@ -227,15 +267,21 @@ public class GameManager {
         }
     }
 
+    /**
+     * Updates hold availability and the hold preview label color.
+     * @param available whether the active piece may be held
+     */
     private void setHoldAvailable(boolean available) {
         holdAvailable = available;
         heldPiecePanel.setLabelColor(available ? Palette.LABEL : Palette.HOLD_UNAVAILABLE);
     }
 
+    /** Refreshes the score label from the score manager. */
     private void updateScoreLabel() {
         scoreLabel.setText("Score: " + scoreManager.getScore());
     }
 
+    /** Cancels locking and resumes gravity if the active piece is no longer grounded. */
     private void resumeFallingIfUnsupported() {
         if (lockTimer.isRunning() && !board.hasCollision(0, 1)) {
             lockTimer.stop();
@@ -243,11 +289,16 @@ public class GameManager {
         }
     }
 
+    /**
+     * Calculates the gravity delay, applying soft drop acceleration when active.
+     * @return interval in milliseconds, with soft drop clamped to at least one
+     */
     private int calculateTimerDelay() {
         int delay = calculateFallTime(scoreManager.getLevel());
         return softDropping ? Math.max(1, delay / 20) : delay;
     }
 
+    /** Installs movement, rotation, drop and hold actions and their keyboard bindings. */
     private void keybindsSetup() {
         gamePanel.getGameInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, 0), "left");
         gamePanel.getGameInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_RIGHT, 0), "right");

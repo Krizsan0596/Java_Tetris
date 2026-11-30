@@ -38,6 +38,11 @@ public enum PieceType {
     private final int[][] offsets;
     private final Color color;
 
+    /**
+     * Defines a piece type's initial geometry and display color.
+     * @param offsets initial X/Y coordinate pairs, with positive Y down
+     * @param color display color
+     */
     PieceType(int[][] offsets, Color color) {
         this.offsets = offsets;
         this.color = color;
@@ -47,6 +52,10 @@ public enum PieceType {
         return color;
     }
 
+    /**
+     * Copies the initial block coordinates relative to the piece origin.
+     * @return X/Y coordinate pairs, with positive Y down
+     */
     public int[][] getOffsets() {
         int[][] copy = new int[offsets.length][2];
 

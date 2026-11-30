@@ -13,6 +13,10 @@ public class HighScoreTable extends AbstractTableModel {
     /** Supplies the leaderboard entries displayed by this table model. */
     private final HighScoreManager hsm;
 
+    /**
+     * Creates a table model backed by the supplied leaderboard.
+     * @param hsm manager supplying the entries
+     */
     public HighScoreTable(HighScoreManager hsm) {
         this.hsm = hsm;
     }

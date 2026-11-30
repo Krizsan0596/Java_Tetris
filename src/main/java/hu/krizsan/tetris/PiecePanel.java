@@ -17,6 +17,10 @@ public final class PiecePanel extends JPanel {
     private Piece piece;
     private final JLabel label;
 
+    /**
+     * Creates an empty piece preview with a centered title.
+     * @param title text above the preview
+     */
     public PiecePanel(String title) {
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(160, 180));
@@ -30,11 +34,19 @@ public final class PiecePanel extends JPanel {
         label.setForeground(color);
     }
 
+    /**
+     * Updates the displayed piece and requests a repaint.
+     * @param piece piece to display, or {@code null} to clear the preview
+     */
     public void setPiece(Piece piece) {
         this.piece = piece;
         repaint();
     }
 
+    /**
+     * Paints the preview piece if one is present.
+     * @param g graphics context to draw into
+     */
     @Override 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

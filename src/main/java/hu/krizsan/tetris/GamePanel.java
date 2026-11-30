@@ -21,6 +21,10 @@ public final class GamePanel extends JPanel {
     private final InputMap gameInputMap;
     private final ActionMap gameActionMap;
 
+    /**
+     * Creates a board panel with keyboard maps active while its window has focus.
+     * @param board board to display
+     */
     public GamePanel(Board board) {
         this.board = board;
         gameInputMap = getInputMap(WHEN_IN_FOCUSED_WINDOW);
@@ -41,6 +45,10 @@ public final class GamePanel extends JPanel {
         return gameActionMap;
     }
 
+    /**
+     * Paints the settled blocks, ghost preview and active piece.
+     * @param g graphics context to draw into
+     */
     @Override 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
