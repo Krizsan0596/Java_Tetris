@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 public class Score implements Comparable<Score>, Serializable{
     private final String name;
     private final int score;
+    /** Local date and time when this leaderboard entry was created. */
     private final LocalDateTime time;
 
     public Score(String name, int score) {

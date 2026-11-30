@@ -10,6 +10,7 @@ import java.util.List;
  * Refills the bag after every type has been drawn.
  */
 public class PieceBag {
+    /** Piece types in draw order; refilled with a shuffled set of all seven types when empty. */
     private final List<PieceType> pieces = new ArrayList<>(7);
 
     public PieceBag() {

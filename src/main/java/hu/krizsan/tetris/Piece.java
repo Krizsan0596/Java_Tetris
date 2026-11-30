@@ -14,9 +14,11 @@ public class Piece {
         UP, DOWN, LEFT, RIGHT
     }
 
+    /** Block coordinates relative to the piece origin, stored as X/Y pairs with positive Y down. */
     private final int[][] offsets;
     private final Color color;
     private final PieceType type;
+    /** Orientation used to select wall kicks; newly created pieces start in {@code DOWN}. */
     private final RotationState rotationState;
 
     public Piece(PieceType type) {

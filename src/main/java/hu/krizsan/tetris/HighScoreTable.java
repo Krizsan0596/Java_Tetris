@@ -10,6 +10,7 @@ import javax.swing.table.AbstractTableModel;
 public class HighScoreTable extends AbstractTableModel {
     private final String[] columns = { "Name", "Score", "Date" };
 
+    /** Supplies the leaderboard entries displayed by this table model. */
     private final HighScoreManager hsm;
 
     public HighScoreTable(HighScoreManager hsm) {

@@ -13,6 +13,7 @@ import javax.swing.JPanel;
  * Allows the label color to indicate whether holding is available.
  */
 public final class PiecePanel extends JPanel {
+    /** Piece shown in the preview, or {@code null} to leave the preview empty. */
     private Piece piece;
     private final JLabel label;
 

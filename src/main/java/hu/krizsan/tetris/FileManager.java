@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
  * Displays dialogs when saving fails or a damaged save needs to be replaced.
  */
 public class FileManager {
+    /** Serialized leaderboard file path. */
     private static final String filename = "scores.sav";
 
     public void save(LinkedList<Score> scores) {

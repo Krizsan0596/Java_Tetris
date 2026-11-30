@@ -16,11 +16,15 @@ public class Board {
     public static final int WIDTH = 10;
     public static final int HEIGHT = 20;
     private static final double TRANSPARENCY = 0.7;
+    /** Wallkick offsets by piece type and rotation change, with positive Y pointing up. */
     private static final Map<PieceType, Map<RotationChange, Point[]>> wallkicks = new EnumMap<>(PieceType.class);
 
+    /** Settled block colors indexed by row then column; {@link Palette#BACKGROUND} marks empty cells. */
     private final Color[][] colors = new Color[HEIGHT][WIDTH];
 
+    /** Active piece, or {@code null} before spawning or after locking; excluded from the {@link #colors} matrix. */
     private Piece currentPiece;
+    /** Active piece origin in board cells, with X increasing right and Y increasing down. */
     private final Point position = new Point();
 
     public Board() {

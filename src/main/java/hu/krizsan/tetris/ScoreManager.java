@@ -5,12 +5,17 @@ package hu.krizsan.tetris;
  * Awards points for drops, row clears, combos, consecutive Tetrises and all clears.
  */
 public class ScoreManager {
+    /** Base row-clear points indexed by rows cleared at once. */
     private static final int[] SCORES = {0, 100, 300, 500, 800};
+    /** Base all-clear bonuses indexed by rows cleared, before level and consecutive-Tetris adjustments. */
     private static final int[] ALL_CLEAR_SCORES = {0, 800, 1200, 1800, 2000};
 
     private int score = 0;
+    /** Total rows cleared this game; every ten rows increases the level by one. */
     private int rowsCleared = 0;
+    /** Whether the most recent nonzero row clear was a Tetris. */
     private boolean lastTetris;
+    /** Back-to-back row-clear count: {@code -1} before a streak. */
     private int combo = -1;
 
     public void reset() {

@@ -14,7 +14,9 @@ import javax.swing.Timer;
  * Updates the score and piece previews and submits the player's score when the game ends.
  */
 public class GameManager {
+    /** Delay in milliseconds before a grounded piece locks. */
     private final int LOCK_DELAY = 500;
+    /** Maximum lock timer restarts allowed by moves or rotations for one active piece. */
     private final int MAX_LOCK_RESETS = 15;
 
     private final Board board;
@@ -24,16 +26,22 @@ public class GameManager {
     private final JLabel scoreLabel;
     private final HighScoreManager highScoreManager;
 
+    /** Repeating gravity timer, accelerated while soft dropping. */
     private final Timer timer;
+    /** One-shot timer that locks the grounded piece and spawns the next piece. */
     private final Timer lockTimer;
 
     private final PieceBag pieceBag = new PieceBag();
     private Piece nextPiece;
+    /** Stored piece in its held orientation, or {@code null} when the hold slot is empty. */
     private Piece holdPiece = null;
 
     private boolean running;
+    /** Whether the Down key is held, enabling faster gravity and soft drop points. */
     private boolean softDropping;
+    /** Whether holding is allowed; disabled after holding and restored after the active piece locks. */
     private boolean holdAvailable = true;
+    /** Number of lock timer restarts used by moves or rotations for the active piece. */
     private int resets = 0;
 
     private final ScoreManager scoreManager = new ScoreManager();

@@ -13,9 +13,11 @@ import javax.swing.JPanel;
  * Exposes the input and action maps used for game controls.
  */
 public final class GamePanel extends JPanel {
+    /** Width and height of one board cell in pixels. */
     private static final int BLOCK_SIZE = 25;
 
     private final Board board;
+    /** Keyboard bindings for controlling the game; set in {@link GameManager#keybindsSetup}. */
     private final InputMap gameInputMap;
     private final ActionMap gameActionMap;
 

@@ -34,6 +34,7 @@ public enum PieceType {
         {-1, 0}, {0, 0}, {1, 0}, {1, -1}
     }, Palette.L_PIECE);
 
+    /** Initial block coordinates relative to the piece origin, as X/Y pairs with positive Y down. */
     private final int[][] offsets;
     private final Color color;
 

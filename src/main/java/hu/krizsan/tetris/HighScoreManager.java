@@ -11,10 +11,13 @@ import java.util.ListIterator;
 public final class HighScoreManager {
     private static final int MAX_SCORES = 10;
 
+    /** Reads and writes the serialized leaderboard. */
     private static FileManager fm = new FileManager();
 
+    /** Table model backed by this manager and notified when the leaderboard changes. */
     private final HighScoreTable hst;
 
+    /** Leaderboard entries in descending score order, shared with the table model. */
     public LinkedList<Score> scores = new LinkedList<>();
 
     public HighScoreManager() throws ClassCastException, ClassNotFoundException, IOException {
