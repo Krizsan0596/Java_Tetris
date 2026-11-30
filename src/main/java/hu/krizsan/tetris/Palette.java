@@ -2,6 +2,9 @@ package hu.krizsan.tetris;
 
 import java.awt.Color;
 
+/**
+ * Defines the shared colors used for the board, labels and Tetris pieces.
+ */
 public final class Palette {
     public static final Color BACKGROUND = new Color(48, 52, 70);
     public static final Color LABEL = new Color(198, 208, 245);

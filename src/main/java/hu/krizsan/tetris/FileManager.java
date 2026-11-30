@@ -12,9 +12,20 @@ import java.util.LinkedList;
 
 import javax.swing.JOptionPane;
 
+/**
+ * Saves high scores to and loads them from {@code scores.sav} using Java serialization.
+ * Displays dialogs when saving fails or a damaged save needs to be replaced.
+ */
 public class FileManager {
+    /** Serialized leaderboard file path. */
     private static final String filename = "scores.sav";
 
+    /**
+     * Serializes the leaderboard to {@code filename}, replacing any existing save.
+     * Reports write failures in a dialog.
+     *
+     * @param scores leaderboard entries to save
+     */
     public void save(LinkedList<Score> scores) {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new FileOutputStream(filename))) {
@@ -32,6 +43,15 @@ public class FileManager {
         System.out.println("Scores saved!");
     }
 
+    /**
+     * Loads saved scores, returning an empty list if no save exists.
+     * On a read failure, offers to replace the save with an empty leaderboard.
+     *
+     * @return loaded entries, or an empty list if the save is missing or replacement is accepted
+     * @throws ClassCastException if the saved object is not a list of scores and replacement is declined
+     * @throws ClassNotFoundException if a saved class cannot be resolved and replacement is declined
+     * @throws IOException if reading fails and replacement is declined
+     */
     public LinkedList<Score> load() throws ClassCastException, ClassNotFoundException, IOException {
         try (ObjectInputStream in = new ObjectInputStream(
                 new FileInputStream(filename))) {

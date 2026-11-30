@@ -15,11 +15,18 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+/**
+ * Starts the application and assembles the Tetris window, menus and game components.
+ */
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::createWindow);
     }
 
+    /**
+     * Builds and shows the game window, menus and leaderboard on the Swing event thread.
+     * Prints loading errors if leaderboard initialization fails.
+     */
     public static void createWindow() {
             try {
                 JFrame frame = new JFrame("Tetris");

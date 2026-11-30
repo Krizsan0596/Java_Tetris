@@ -13,7 +13,15 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 
+/**
+ * Displays the leaderboard in a modal dialog with formatted timestamps and a Back button.
+ */
 public class LeaderboardDialog extends JDialog {
+    /**
+     * Creates a modal leaderboard with formatted timestamps and a Back button.
+     * @param owner parent window
+     * @param hsm manager supplying the leaderboard table
+     */
     public LeaderboardDialog(JFrame owner, HighScoreManager hsm) {
         super(owner, "Leaderboard", true);
         setDefaultCloseOperation(JDialog.HIDE_ON_CLOSE);
@@ -27,6 +35,10 @@ public class LeaderboardDialog extends JDialog {
         table.setDefaultRenderer(LocalDateTime.class, new DefaultTableCellRenderer() {
             private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
+            /**
+             * Formats a timestamp for display, leaving null values blank.
+             * @param value timestamp to render, or {@code null}
+             */
             @Override
             protected void setValue(Object value) {
                 setText(value == null ? "" : formatter.format((LocalDateTime) value));

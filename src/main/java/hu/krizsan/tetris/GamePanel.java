@@ -8,13 +8,23 @@ import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JPanel;
 
+/**
+ * Draws the board, active piece and ghost piece in a Swing panel.
+ * Exposes the input and action maps used for game controls.
+ */
 public final class GamePanel extends JPanel {
+    /** Width and height of one board cell in pixels. */
     private static final int BLOCK_SIZE = 25;
 
     private final Board board;
+    /** Keyboard bindings for controlling the game; set in {@link GameManager#keybindsSetup}. */
     private final InputMap gameInputMap;
     private final ActionMap gameActionMap;
 
+    /**
+     * Creates a board panel with keyboard maps active while its window has focus.
+     * @param board board to display
+     */
     public GamePanel(Board board) {
         this.board = board;
         gameInputMap = getInputMap(WHEN_IN_FOCUSED_WINDOW);
@@ -35,6 +45,10 @@ public final class GamePanel extends JPanel {
         return gameActionMap;
     }
 
+    /**
+     * Paints the settled blocks, ghost preview and active piece.
+     * @param g graphics context to draw into
+     */
     @Override 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
